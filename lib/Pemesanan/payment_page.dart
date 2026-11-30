@@ -119,7 +119,7 @@ class _PaymentPageState extends State<PaymentPage> {
               ),
             const SizedBox(height: 8),
             if (selectedMethod == 'QRIS') ...[
-              Image.asset('assets/pembayaran/kodok.png', height: 144, semanticLabel: 'Gambar kodok untuk simulasi QRIS'),
+              Image.asset('assets/pembayaran/QR.png', height: 250, semanticLabel: 'Gambar untuk simulasi QRIS'),
               const Center(child: Text('QRIS simulasi · gambar contoh')),
             ],
             const SizedBox(height: 12),
