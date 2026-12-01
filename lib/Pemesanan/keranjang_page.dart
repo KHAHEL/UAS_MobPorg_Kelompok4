@@ -9,6 +9,7 @@ class CartPage extends StatefulWidget {
 class _CartPageState extends State<CartPage> {
   static const warnaBiru = Color(0xFF2196F3);
 
+  // Pertemuan 3 — lib/main.dart: perubahan state setelah interaksi memperbarui tampilan. Di sini yang diubah jumlah porsi.
   void ubahJumlah(Map item, int delta) {
     setState(() {
       item['quantity'] += delta;
@@ -18,6 +19,7 @@ class _CartPageState extends State<CartPage> {
 
   // Pop-up konfirmasi sebelum item dihapus dari keranjang
   Future<void> konfirmasiHapus(Map item) async {
+    // Pertemuan 12 — lib/main.dart: pola showDialog, AlertDialog, dan Navigator.pop; di sini untuk konfirmasi hapus item.
     final ya = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -125,7 +127,6 @@ class _CartPageState extends State<CartPage> {
   Widget build(BuildContext context) {
     final masalah = cekKeranjang();
     return Scaffold(
-      // DIUBAH: backgroundColor dihapus, warna latar sekarang ikut tema
       appBar: AppBar(
         title: const Text('Keranjang'),
         actions: const [SwitchModeGelap()],
@@ -147,6 +148,7 @@ class _CartPageState extends State<CartPage> {
             onPressed: masalah != null
                 ? null
                 : () async {
+              // Pertemuan 7 — lib/main.dart: Navigator.push dan MaterialPageRoute membuka halaman tujuan dari tombol.
               await Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const PaymentPage()),

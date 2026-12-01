@@ -19,6 +19,7 @@ String urutanAmbil(Map order) {
   return '9999'; // jadwal opsional yang kosong ditampilkan terakhir
 }
 
+// Khusus BlueBite: batasi perpindahan status sesuai urutan kerja dapur dan serah terima.
 Future<void> simpanStatus(String id, String baru) async {
   final order = Map.of(orders.get(id) as Map);
   final lama = order['orderStatus'];

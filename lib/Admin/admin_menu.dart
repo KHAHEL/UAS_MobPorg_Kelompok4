@@ -24,7 +24,7 @@ extension AdminMenu on _AdminPageState {
         ),
         const SizedBox(height: 16),
         for (final m in daftarMenu)
-          TemaTerang( // BARU: kotak biru tetap tema terang
+          TemaTerang(
             child: Card(
               color: biruMuda,
               elevation: 0,
@@ -91,6 +91,7 @@ class _FormMenuState extends State<FormMenu> {
   String masalah = '';
 
   @override
+  // Pertemuan 12 — lib/main.dart: saat mengedit, isi formulir dari data yang dipilih.
   void initState() {
     super.initState();
     final m = widget.menu;
@@ -103,6 +104,7 @@ class _FormMenuState extends State<FormMenu> {
     pedas = m?['spicy'] ?? false;
   }
 
+  // Pertemuan 12 — lib/main.dart: alur tambah dan ubah data mahasiswa menjadi alur simpan menu. Kelas memakai SQLite, BlueBite memakai Hive.
   Future<void> simpan() async {
     if (sibuk) return;
     final nilai = int.tryParse(harga.trim());

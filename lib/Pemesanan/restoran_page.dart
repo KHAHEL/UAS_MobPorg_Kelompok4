@@ -9,6 +9,7 @@ class RestoranPage extends StatefulWidget {
 class _RestoranPageState extends State<RestoranPage> {
   int tab = 0;
   String cari = '', filter = 'Semua';
+  // Pertemuan 7 — lib/main.dart: pola perpindahan HomePage ke WorkoutPage diterapkan untuk membuka detail atau keranjang.
   Future<void> buka(Widget halaman) async {
     await Navigator.push(context, MaterialPageRoute(builder: (_) => halaman));
     if (mounted) setState(() {});
@@ -156,6 +157,7 @@ class _RestoranPageState extends State<RestoranPage> {
             )),
             const SizedBox(height: 16),
           ],
+          // Pertemuan 2 — lib/main.dart: ElevatedButton.icon menyatukan ikon dan teks dalam satu tombol.
           ElevatedButton.icon(
             onPressed: () => setState(() => tab = 1),
             icon: const Icon(Icons.restaurant_menu),
@@ -210,11 +212,11 @@ class _RestoranPageState extends State<RestoranPage> {
       appBar: AppBar(
         title: Text(judul[tab]),
         actions: [
-          const SwitchModeGelap(), // BARU: switch mode gelap
+          const SwitchModeGelap(), // switch mode gelap
           IconButton(
             tooltip: 'Keranjang',
             onPressed: () => buka(const CartPage()),
-            // BARU: badge merah berisi total porsi di keranjang
+            // badge merah berisi total porsi di keranjang
             icon: Badge(
               isLabelVisible: cart.isNotEmpty,
               backgroundColor: Colors.red,
@@ -227,6 +229,7 @@ class _RestoranPageState extends State<RestoranPage> {
         ],
       ),
       body: SafeArea(child: isi),
+      // Pertemuan 11 — lib/main.dart: indeks BottomNavigationBar menentukan halaman yang ditampilkan.
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: tab,
         onTap: (i) => setState(() => tab = i),

@@ -31,12 +31,14 @@ final List<Map<String, dynamic>> cart = [];
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Pertemuan 10b — lib/main.dart: Hive.initFlutter sebelum membuka box dan menjalankan aplikasi.
   await Hive.initFlutter();
   await bukaDatabase();
   runApp(const MyApp());
 }
 
 Future<void> bukaDatabase() async {
+  // Pertemuan 10b — lib/main.dart: openBox('settings') pada latihan; di sini tiap box menyimpan kelompok data BlueBite.
   pelangganBox = await Hive.openBox('pelanggan');
   menus = await Hive.openBox('menus');
   orders = await Hive.openBox('orders');
@@ -266,6 +268,7 @@ String? cekKeranjang() {
   return null;
 }
 
+// Khusus BlueBite: cek stok dan jadwal, lalu simpan salinan rincian pesanan untuk riwayat.
 Future<void> simpanPesanan(String metode, {String? bank, String kodePromo = '', int diskon = 0, DateTime? waktuAmbil}) async {
   final profil = pelangganAktif;
   if (profil == null) throw StateError('Masuk sebagai pelanggan untuk memesan.');
@@ -404,6 +407,7 @@ class MyApp extends StatelessWidget {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           title: 'BlueBite',
+          // Pertemuan 10 — lib/main.dart: pilih ThemeMode.dark atau light dari nilai boolean.
           themeMode: gelap ? ThemeMode.dark : ThemeMode.light,
           theme: temaTerang,
           darkTheme: ThemeData(
@@ -511,6 +515,7 @@ Widget fotoMenu(Map menu, {double ukuran = 64, double? lebar}) {
       height: ukuran,
       child: url.isEmpty
           ? ikon
+      // Pertemuan 3 — lib/main.dart: Image.network menampilkan gambar dari URL; di sini untuk foto menu.
           : Image.network(
         url,
         fit: BoxFit.cover,

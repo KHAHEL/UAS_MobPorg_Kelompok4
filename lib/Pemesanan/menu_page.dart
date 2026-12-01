@@ -45,6 +45,7 @@ class _DetailMenuState extends State<DetailMenu> {
                 for (final l in levelPedas)
                   DropdownMenuItem(value: l, child: Text(l)),
               ],
+              // Pertemuan 3 — lib/main.dart: gunakan setState saat pilihan pengguna mengubah isi layar.
               onChanged: (s) => setState(() => level = s!),
             ),
           Row(

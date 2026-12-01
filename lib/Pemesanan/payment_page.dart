@@ -12,10 +12,10 @@ class _PaymentPageState extends State<PaymentPage> {
   bool sibuk = false;
 
   bool terjadwal = false;
-  DateTime? tanggal; // BARU: tanggal pengambilan hasil Date Picker
-  TimeOfDay? jam; // BARU: jam pengambilan hasil Time Picker
+  DateTime? tanggal; // tanggal pengambilan hasil Date Picker
+  TimeOfDay? jam; // jam pengambilan hasil Time Picker
 
-  // BARU: Date Picker untuk memilih tanggal pengambilan (maksimal 3 hari ke depan)
+  // Date Picker untuk memilih tanggal pengambilan (maksimal 3 hari ke depan)
   Future<void> pilihTanggal() async {
     final sekarang = sekarangWib();
     final hasil = await showDatePicker(
@@ -27,7 +27,7 @@ class _PaymentPageState extends State<PaymentPage> {
     if (hasil != null) setState(() => tanggal = hasil);
   }
 
-  // BARU: Time Picker untuk memilih jam pengambilan
+  // Time Picker untuk memilih jam pengambilan
   Future<void> pilihJam() async {
     final hasil = await showTimePicker(
       context: context,
@@ -118,12 +118,13 @@ class _PaymentPageState extends State<PaymentPage> {
                 ]),
               ),
             const SizedBox(height: 8),
+            // Khusus BlueBite: tampilkan aset QR pembayaran ketika pelanggan memilih QRIS.
             if (selectedMethod == 'QRIS') ...[
               Image.asset('assets/pembayaran/QR.png', height: 250, semanticLabel: 'Gambar untuk simulasi QRIS'),
               const Center(child: Text('QRIS simulasi · gambar contoh')),
             ],
             const SizedBox(height: 12),
-            // BARU: pilihan jadwal pengambilan (Date Picker dan Time Picker)
+            // pilihan jadwal pengambilan (Date Picker dan Time Picker)
             const Text('Pengambilan pesanan', style: _title),
             for (final pilihJadwal in [false, true])
               RadioListTile<bool>(
@@ -172,7 +173,7 @@ class _PaymentPageState extends State<PaymentPage> {
     );
   }
 }
-// Kartu ini mengurus permintaan jaringan sendiri agar checkout tetap bisa dipakai.
+// mengurus permintaan jaringan sendiri agar checkout tetap bisa dipakai.
 class _EstimasiPerjalanan extends StatefulWidget {
   const _EstimasiPerjalanan();
   @override
@@ -202,6 +203,7 @@ class _EstimasiPerjalananState extends State<_EstimasiPerjalanan> {
     final jeda = 1100 - DateTime.now().difference(terakhirCari).inMilliseconds;
     if (jeda > 0) await Future<void>.delayed(Duration(milliseconds: jeda));
     terakhirCari = DateTime.now();
+    // Pertemuan 11 — lib/main.dart, cariLagu: susun URI, tunggu http.get, lalu baca JSON. Di sini pencarian ditujukan ke layanan lokasi.
     final uri = Uri.https('nominatim.openstreetmap.org', '/search', {
       'q': kata, 'format': 'jsonv2', 'limit': '3', 'countrycodes': 'id',
       'viewbox': '106.55,-6.05,107.05,-6.45', 'bounded': '1',
@@ -219,6 +221,7 @@ class _EstimasiPerjalananState extends State<_EstimasiPerjalanan> {
     if (jalan.isEmpty) throw StateError('Ruas jalan BlueBite belum ditemukan di peta.');
     final ke = jalan.first;
     final titik = "${dari['lon']},${dari['lat']};${ke['lon']},${ke['lat']}";
+    // Pertemuan 11 — lib/main.dart: pola GET dan jsonDecode yang sama. Khusus BlueBite: OSRM menghitung rute antara dua koordinat.
     final uri = Uri.https('router.project-osrm.org', '/route/v1/driving/$titik', {'overview': 'false'});
     final res = await http.get(uri).timeout(const Duration(seconds: 10));
     if (res.statusCode != 200) throw StateError('Rute berkendara tidak tersedia.');

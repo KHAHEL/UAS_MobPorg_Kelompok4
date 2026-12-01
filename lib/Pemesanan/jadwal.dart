@@ -3,6 +3,7 @@ part of '../main.dart';
 // Jam operasional selalu memakai waktu Jakarta, termasuk pada HP di zona lain.
 DateTime sekarangWib() => DateTime.now().toUtc().add(const Duration(hours: 7));
 
+// Khusus BlueBite: validasi waktu pengambilan menurut jam buka dan batas hari pemesanan.
 String? masalahJadwal(DateTime ambil, DateTime sekarang) {
   if (!ambil.isAfter(sekarang)) return 'Pilih jam pengambilan yang belum lewat.';
   final batas = DateTime.utc(sekarang.year, sekarang.month, sekarang.day + 4);

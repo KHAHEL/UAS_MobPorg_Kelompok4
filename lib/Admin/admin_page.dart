@@ -1,6 +1,7 @@
 part of '../main.dart';
 
 Future<bool> konfirmasi(BuildContext context, String judul, String isi) async {
+  // Pertemuan 12 — lib/main.dart: dialog dengan aksi yang menutup lewat Navigator.pop.
   return await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
@@ -69,6 +70,7 @@ class _AdminPageState extends State<AdminPage> {
   }
 
   Future<void> editMenu([Map? m]) async {
+    // Pertemuan 4 — lib/workoutpage.dart: pola Navigator.push dengan MaterialPageRoute untuk membuka halaman lain.
     await Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => FormMenu(m)),
@@ -76,6 +78,7 @@ class _AdminPageState extends State<AdminPage> {
     if (mounted) setState(() {});
   }
 
+  // Pertemuan 12 — lib/main.dart: padanan hapusData(id) pada latihan CRUD; di sini admin menghapus menu menurut ID.
   Future<void> hapusMenu(Map m) async {
     if (!await konfirmasi(
       context,
@@ -153,6 +156,7 @@ class _AdminPageState extends State<AdminPage> {
       body: SafeArea(child: isi),
       bottomNavigationBar: !masuk
           ? null
+      // Pertemuan 11 — lib/main.dart: tab bawah berpindah mengikuti indeks yang dipilih.
           : BottomNavigationBar(
         currentIndex: tab,
         onTap: (i) => setState(() => tab = i),

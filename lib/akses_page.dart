@@ -16,6 +16,7 @@ class _AksesPageState extends State<AksesPage> {
   String info = '';
 
   @override
+  // Pertemuan 12 — lib/main.dart: lepaskan TextEditingController di dispose saat halaman ditutup.
   void dispose() {
     for (final c in [phone, password, name, address]) {
       c.dispose();
